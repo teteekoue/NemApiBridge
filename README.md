@@ -1,10 +1,22 @@
 # NemApiBridge
 
-Le client officiel NemApiBridge.
-
 NemApiBridge transforme un **téléphone Android** en passerelle HTTP locale compatible avec l’API de conversation OpenAI. Le serveur et l’automatisation fonctionnent sur le téléphone ; votre ordinateur s’y connecte en Wi-Fi ou par USB. Une interface web offre un tableau de bord et un chat de test sans clé.
 
 > **Réseau privé uniquement.** Par défaut, l’API, le tableau de bord et le chat web sont ouverts sans authentification. Même si vous activez la clé pour l’API, le tableau de bord et son chat restent ouverts et permettent d’utiliser l’automatisation. Tout appareil capable de joindre le téléphone peut donc s’en servir. Le trafic HTTP n’est pas chiffré : ne publiez jamais le serveur sur Internet et ne l’utilisez pas sur un réseau non fiable.
+
+## Place dans l’écosystème NemApi
+
+Le projet principal **[NemApi](https://github.com/teteekoue/NemApi)** est le proxy FastAPI
+pour navigateur et son extension Chromium : il pilote des sessions web de plusieurs
+fournisseurs. **NemApiBridge est une déclinaison Android distincte** : il pilote l’interface
+d’applications IA natives installées sur le téléphone, via le service d’accessibilité Android.
+Les deux exposent une API locale compatible OpenAI, mais leurs mécanismes, fournisseurs
+compatibles et fonctions ne sont pas interchangeables ni toujours équivalents.
+
+Pour l’autre approche Android, **[NemApi-Apk-standalone](https://github.com/teteekoue/NemApi-Apk-standalone)**
+intègre une WebView persistante pour DeepSeek plutôt que de piloter une application native.
+Pour l’agent qui peut consommer ces API, voir [NEMESIS-AGENT](https://github.com/teteekoue/NEMESIS-AGENT) ;
+la compatibilité dépend des fonctions implémentées par chaque variante.
 
 ## Mise en route sur le téléphone
 
@@ -110,6 +122,12 @@ Le service essaie de masquer le clavier après l’envoi s’il détecte sa fen�
 - **Tests et risques :** Android 13 émulé et DeepSeek 2.7.5 en anglais ont été utilisés ; Android 8.1 physique, Wi-Fi physique et autres fournisseurs ne sont pas validés. Les statistiques de tokens sont estimées, et les coûts réels ne sont pas connus.
 
 La [fiche des essais et limites](docs/1.1.0-WIP.md) détaille les résultats et leurs conditions. La publication ne signifie pas une validation exhaustive ni une parité complète avec NemApi.
+
+## Projets liés
+
+- [NemApi](https://github.com/teteekoue/NemApi) — projet principal : proxy FastAPI et extension Chromium pour les interfaces web des modèles.
+- [NemApi-Apk-standalone](https://github.com/teteekoue/NemApi-Apk-standalone) — variante Android utilisant une WebView pour DeepSeek.
+- [NEMESIS-AGENT](https://github.com/teteekoue/NEMESIS-AGENT) — agent autonome configurable avec un endpoint compatible OpenAI ; les essais d’intégration ne garantissent pas la prise en charge complète de toutes les fonctions.
 
 ## Développement et signature
 
